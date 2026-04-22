@@ -5,17 +5,18 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from compiler.parser import PythonParser
 from compiler.ir_builder import IRBuilder
-from compiler.vasm_generator import VASMGenerator
+from compiler.asm_generator import ASMGenerator_x86_64
 
 code = """
-x = 5
-y = 10
-result = x + y
+def print(h):
+    return h + 1
+x=print(5)
 """
 
 parser = PythonParser(code)
 builder = IRBuilder()
-builder.visit(parser.get_ast())
+builder.build(parser.get_ast())
+print(builder.instructions)
 
-vasm = VASMGenerator(builder.instructions, ["__main"])
+vasm = ASMGenerator_x86_64(builder.instructions)
 print(vasm.generate())
